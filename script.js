@@ -18,3 +18,12 @@ function draw(){g.clearRect(0,0,c.width,c.height);D=D.filter(d=>d.l-->0);for(con
 if(D.length)requestAnimationFrame(draw);else run=0}
 addEventListener("click",e=>{if(!e.target.closest("form,a"))burst(e.clientX,e.clientY,22)});
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const r=e.target.getBoundingClientRect();burst(r.x+r.width/2,r.y+r.height/2,45)}}),{threshold:.6}).observe(document.querySelector(".jar"));
+
+// milk splash while scrolling
+let last=0;
+addEventListener("scroll",()=>{const now=Date.now();if(now-last<350)return;last=now;
+burst(Math.random()*innerWidth,innerHeight*.8,30)},{passive:true});
+// replay the big splash when a section comes into view
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const m=e.target.querySelector(".splash");
+if(e.isIntersecting&&m.getAnimations)m.getAnimations().forEach(a=>{a.cancel();a.play()})}),{threshold:.5});
+document.querySelectorAll(".stage").forEach(s=>seen.observe(s));
